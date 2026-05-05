@@ -1,18 +1,37 @@
 #include <Arduino.h>
 
-// put function declarations here:
-int myFunction(int, int);
+//? время для единиц общения (мс)
+#define dotTime 100
+#define symTime 500
+#define wordTime 1000
+
+//? частота пищалки (Гц)
+#define TONE 1500
+
+#define keyPin 2
+#define zumPin 3
+
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+  Serial.begin(9600);
+
+  pinMode(keyPin, INPUT_PULLUP);
 }
 
+
+bool keyFlag = false;
 void loop() {
-  // put your main code here, to run repeatedly:
-}
+  uint8_t keyState = !digitalRead(keyPin);
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+  if (keyState && !keyFlag) {
+    keyFlag = true;
+
+    tone(zumPin, TONE);
+  }
+
+  if (!keyState && keyFlag) {
+    keyFlag = false;
+
+    noTone(zumPin);
+  }
 }
