@@ -1,7 +1,8 @@
 Morse Platform v. Alpha
 
 --------CHANGELOG--------
-Add Tone on button;
+Added RU alphabet;
+Anticlick protection;
 -------------------------
 
 Creator: Nikita Rechkin
